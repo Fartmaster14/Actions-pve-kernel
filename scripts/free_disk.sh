@@ -11,10 +11,10 @@ purge azure-cli google-cloud-sdk hhvm google-chrome-stable microsoft-edge-stable
 apt-get autoremove -y || true
 apt-get autoclean -y || true
 
-rm -rf /opt/* /imagegeneration /usr/share/dotnet/ /usr/share/swift/ /usr/share/kotlinc \
+rm -rf /imagegeneration /usr/share/dotnet/ /usr/share/swift/ /usr/share/kotlinc \
        /usr/share/miniconda /usr/share/sbt /usr/local/lib/android/ /usr/local/julia* \
        /usr/local/share/phantomjs* /usr/local/share/boost /usr/local/aws-cli \
-       /usr/lib/jvm /usr/share/az_* /opt/pipx /opt/hostedtoolcache
+       /usr/lib/jvm /usr/share/az_* /opt/pipx
 
 for ref in 'node*' 'buildpack*' 'alpine*' 'ubuntu*'; do
   docker image ls -q --filter "reference=$ref" | xargs -r docker rmi || true
